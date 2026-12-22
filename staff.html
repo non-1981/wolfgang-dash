@@ -7,39 +7,48 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-       background: #edf0f4; color: #1c2733; line-height: 1.55;
+       background: #f4f2ec; color: #23282e; line-height: 1.55;
        -webkit-tap-highlight-color: transparent; }
-header { background: #1f3a5f; color: #fff; padding: 20px 16px 16px; }
+header { background: #23282e; color: #fff; padding: 18px 16px 14px; }
 header h1 { font-size: 20px; font-weight: 700; letter-spacing: .02em; }
-header .date { font-size: 13px; opacity: .85; margin-top: 2px; }
+header .date { font-size: 13px; color: #ffd968; margin-top: 2px; }
 main { max-width: 760px; margin: 0 auto; padding: 14px 12px 28px; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.tile, .card { background: #fff; border: 1px solid transparent; border-radius: 20px;
-        padding: 16px; box-shadow: 0 1px 2px rgba(20,30,50,.05), 0 10px 28px rgba(20,30,50,.06); }
-.card { margin-bottom: 12px; }
-.tlabel { font-size: 13px; font-weight: 700; color: #5a6a7f; margin-bottom: 6px; }
-.card h2 { font-size: 15px; color: #1f3a5f; border-bottom: 2px solid #e8ecf2;
-           padding-bottom: 6px; margin-bottom: 10px; }
-.huge { font-size: 54px; font-weight: 800; line-height: 1.05; color: #1f3a5f;
+.card { background: #fff; border-radius: 14px; padding: 16px 16px 16px 22px;
+        box-shadow: 0 1px 3px rgba(30,30,20,.07); margin-bottom: 14px;
+        border-left: 16px solid #6d7278; }
+.card.c-weather { border-left-color: #2f6fb2; }
+.card.c-usj { border-left-color: #2e7d46; }
+.card.c-review { border-left-color: #c9a227; }
+.card.c-hotel { border-left-color: #7a5fa8; }
+.card.c-zepp { border-left-color: #b3541e; }
+.card.c-note { border-left-color: #6d7278; }
+.tlabel { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.c-weather .tlabel, .c-weather h2 { color: #2f6fb2; }
+.c-usj .tlabel, .c-usj h2 { color: #2e7d46; }
+.c-review .tlabel, .c-review h2 { color: #a8821c; }
+.c-hotel .tlabel, .c-hotel h2 { color: #7a5fa8; }
+.c-zepp .tlabel, .c-zepp h2 { color: #b3541e; }
+.c-note .tlabel, .c-note h2 { color: #6d7278; }
+.card h2 { font-size: 15px; padding-bottom: 6px; margin-bottom: 10px; }
+.huge { font-size: 52px; font-weight: 800; line-height: 1.1; color: #23282e;
         font-variant-numeric: tabular-nums; }
-.bignum { font-size: 30px; font-weight: 800; line-height: 1.2; color: #1f3a5f;
+.bignum { font-size: 30px; font-weight: 800; line-height: 1.25; color: #23282e;
         font-variant-numeric: tabular-nums; }
-.gold { color: #d99a26; }
 .stars-gold { color: #d99a26; letter-spacing: 2px; font-size: 17px; }
-.muted { color: #6b7686; font-size: 13px; }
+.muted { color: #6d7278; font-size: 13px; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.chip { display: inline-block; background: #fdf3e0; color: #8a5f14; border-radius: 12px;
-        padding: 6px 12px; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; background: #fdf6dd; color: #8a6d1a; border-radius: 10px;
+        padding: 6px 14px; font-weight: 800; font-size: 21px; font-variant-numeric: tabular-nums; }
 .review { border-top: 1px solid #edf0f4; padding: 10px 0; }
 .review:first-of-type { border-top: none; }
 .review .author { font-weight: 700; }
 .review .body { white-space: pre-wrap; font-size: 14px; margin-top: 4px; }
-.review .trans { font-size: 14px; margin-top: 6px; background: #f7f8fa;
-                 border-radius: 12px; padding: 8px 10px; }
+.review .trans { font-size: 14px; margin-top: 6px; background: #f7f6f2;
+                 border-radius: 10px; padding: 8px 10px; }
 .bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 2px 0; }
-.bar-row .lab { width: 26px; text-align: right; color: #6b7686; }
-.bar-track { flex: 1; background: #eef1f5; border-radius: 6px; height: 10px; overflow: hidden; }
-.bar-fill { background: #e8a33d; height: 100%; border-radius: 6px; }
+.bar-row .lab { width: 26px; text-align: right; color: #6d7278; }
+.bar-track { flex: 1; background: #efeee9; border-radius: 6px; height: 10px; overflow: hidden; }
+.bar-fill { background: #d99a26; height: 100%; border-radius: 6px; }
 .bar-row .num { width: 36px; }
 .dlabel { white-space: nowrap; flex-shrink: 0; }
 .nowrap { white-space: nowrap; }
@@ -49,12 +58,11 @@ main { max-width: 760px; margin: 0 auto; padding: 14px 12px 28px; }
 .cal-r { text-align: right; }
 .cal-note { display: block; }
 .cal-row { padding: 2px 0; }
-.cal-row.excl { background: #fdeeee; border-radius: 12px; padding: 6px 8px; }
+.cal-row.excl { background: #fdeeee; border-radius: 10px; padding: 6px 8px; }
 .excl-note { color: #c0392b; font-weight: 700; }
 .excl-text { color: #c0392b; font-weight: 700; }
 footer { text-align: center; color: #8a94a3; font-size: 12px; padding: 10px 0 22px; }
 a { color: #2471a3; }
-@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .huge { font-size: 48px; } }
 @media (hover: hover) { a:hover { text-decoration: underline; } }
 .up { color: #c0392b; } .down { color: #2471a3; } .flat { color: #6b7686; }
 </style>
@@ -63,21 +71,17 @@ a { color: #2471a3; }
 <header><h1>ウルフギャング自店</h1><div class="date">2026年12月22日（火） ／ 2026年12月22日 朝 確認</div></header>
 <main>
 
-<div class="tiles">
-<div class="tile"><div class="tlabel">天気（此花区・ユニバーサルシティ）</div>
+<div class="card c-weather"><div class="tlabel">天気（此花区・ユニバーサルシティ）</div>
 <div class="bignum">晴れ</div>
 <div style="margin-top:6px">今日：晴れ　最高14℃<br>　　　降水確率 最大0%</div>
 <div style="margin-top:6px">明日：くもり 夜遅く 雨　最高13℃ 最低5℃<br>　　　降水確率 最大50%</div>
 <div class="muted" style="margin-top:6px">最終取得 5:28</div></div>
 
-<div class="tile"><div class="tlabel">USJ 本日の営業時間</div>
-<div class="muted">開園 9:00</div>
-<div class="muted" style="margin-top:2px">閉園</div>
-<div class="huge">21:00</div>
-</div>
+<div class="card c-usj"><div class="tlabel">USJ 本日の営業時間</div>
+<div class="huge">9:00 ― 21:00</div>
 </div>
 
-<div class="card"><div class="tlabel">Google口コミ（大阪店）</div>
+<div class="card c-review"><div class="tlabel">Google口コミ（大阪店）</div>
 <div class="row" style="align-items:center"><span class="huge">4.0</span>
 <span class="stars-gold">★★★★☆</span></div>
 <div class="muted">758件（前日 756件）</div>
@@ -87,11 +91,11 @@ a { color: #2471a3; }
 <div style="margin-top:10px"><div class="bar-row"><span class="lab">5★</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="num">416</span></div><div class="bar-row"><span class="lab">4★</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><span class="num">137</span></div><div class="bar-row"><span class="lab">3★</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="num">57</span></div><div class="bar-row"><span class="lab">2★</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="num">52</span></div><div class="bar-row"><span class="lab">1★</span><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div><span class="num">96</span></div></div>
 </div>
 
-<div class="card"><h2>新着口コミの本文（0件）</h2>
+<div class="card c-review"><h2>新着口コミの本文（0件）</h2>
 
 </div>
 
-<div class="card"><div class="tlabel">周辺ホテルの空室（ユニバーサルシティ）</div>
+<div class="card c-hotel"><div class="tlabel">周辺ホテルの空室（ユニバーサルシティ）</div>
 <div class="bignum">空室あり 8/8軒</div>
 <div class="muted">12/22（火）　最安値帯 ¥7,538〜¥13,082</div>
 <div style="margin-top:10px"><div class="row" style="padding:3px 0"><span class="dlabel">12/22（火）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥7,538〜¥13,082</span></span></div><div class="row" style="padding:3px 0"><span class="dlabel">12/23（水）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥7,283〜¥16,616</span></span></div><div class="row" style="padding:3px 0"><span class="dlabel">12/24（木）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥10,721〜¥16,619</span></span></div><div class="row" style="padding:3px 0"><span class="dlabel">12/25（金）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥20,020〜¥24,343</span></span></div><div class="row" style="padding:3px 0"><span class="dlabel">12/26（土）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥24,989〜¥44,532</span></span></div><div class="row" style="padding:3px 0"><span class="dlabel">12/27（日）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥22,907〜¥49,248</span></span></div><div class="row" style="padding:3px 0"><span class="dlabel">12/28（月）</span><span style="text-align:right">空室あり 8/8軒<span class="muted">　¥25,122〜¥47,155</span></span></div></div>
@@ -99,17 +103,17 @@ a { color: #2471a3; }
 <div class="muted" style="margin-top:6px">稼働率そのものではなく、予約サイトの空室状況から読む混み具合の目安です。</div></div>
 
 
-<div class="card"><h2>USJ 営業時間カレンダー</h2>
+<div class="card c-usj"><h2>USJ 営業時間カレンダー</h2>
 <div class="row cal-row"><span class="dlabel">12/22（火）</span><span class="cal-r"><span class="nowrap">9:00 – 21:00</span></span></div><div class="row cal-row"><span class="dlabel">12/23（水）</span><span class="cal-r"><span class="nowrap">8:00 – 22:00</span></span></div><div class="row cal-row"><span class="dlabel">12/24（木）</span><span class="cal-r"><span class="nowrap">8:00 – 22:00</span></span></div><div class="row cal-row excl"><span class="dlabel">12/25（金）</span><span class="cal-r"><span class="nowrap">9:00 – 22:00</span><span class="cal-note excl-note">年パス除外日</span></span></div><div class="row cal-row excl"><span class="dlabel">12/26（土）</span><span class="cal-r"><span class="nowrap">8:30 – 22:00</span><span class="cal-note excl-note">年パス除外日</span></span></div><div class="row cal-row excl"><span class="dlabel">12/27（日）</span><span class="cal-r"><span class="nowrap">8:00 – 22:00</span><span class="cal-note excl-note">年パス除外日</span></span></div><div class="row cal-row excl"><span class="dlabel">12/28（月）</span><span class="cal-r"><span class="nowrap">8:30 – 21:30</span><span class="cal-note excl-note">年パス除外日</span></span></div><div class="row cal-row excl"><span class="dlabel">12/29（火）</span><span class="cal-r"><span class="nowrap">8:00 – 21:30</span><span class="cal-note excl-note">年パス除外日</span></span></div><div class="row cal-row excl"><span class="dlabel">12/30（水）</span><span class="cal-r"><span class="nowrap">8:00 – 22:00</span><span class="cal-note excl-note">年パス除外日</span></span></div><div class="row cal-row excl"><span class="dlabel">12/31（木）</span><span class="cal-r"><span class="nowrap">9:00 – 17:00</span><span class="cal-note excl-note">年パス除外日／17:00閉園</span></span></div>
 </div>
 
 
-<div class="card"><h2>Zepp Osaka Bayside 公演</h2>
+<div class="card c-zepp"><h2>Zepp Osaka Bayside 公演</h2>
 <div class="hrow"><span class="hname"><span class="dlabel">12/2（水）</span>　TWO DOOR CINEMA CLUB</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/3（木）</span>　sumika</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/4（金）</span>　Evanescence</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/5（土）</span>　あほの坂田。・志麻（しまさか）</span><span class="hst">16:30</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/6（日）</span>　¥ellow Bucks</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/10（木）</span>　川上洋平</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/11（金）</span>　川上洋平</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/12（土）</span>　DUMBBELL HERO</span><span class="hst">14:30</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/13（日）</span>　TAGRIGHT</span><span class="hst">16:30／20:00（2公演）</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/15（火）</span>　小山慶一郎</span><span class="hst">15:30／19:00（2公演）</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/16（水）</span>　小山慶一郎</span><span class="hst">13:30／17:00（2公演）</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/17（木）</span>　A Perfect Circle + PUSCIFER</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/18（金）</span>　ゲスの極み乙女</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/19（土）</span>　H//PE Princess</span><span class="hst">15:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/20（日）</span>　原因は自分にある。</span><span class="hst">15:00／18:30（2公演）</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/21（月）</span>　MAN WITH A MISSION</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/22（火）</span>　MAN WITH A MISSION</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/23（水）</span>　PSYCHIC FEVER</span><span class="hst">18:30</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/24（木）</span>　あらき</span><span class="hst">18:30</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/25（金）</span>　モナキ</span><span class="hst">19:00</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/26（土）</span>　天月-あまつき-</span><span class="hst">13:30／18:30（2公演）</span></div><div class="hrow"><span class="hname"><span class="dlabel">12/30（水）</span>　RED SPIDER</span><span class="hst">16:00</span></div>
 </div>
 
 
-<div class="card"><h2>お知らせ・メモ</h2>
+<div class="card c-note"><h2>お知らせ・メモ</h2>
 <div style='padding:3px 0'><span class='excl-text'>年パス除外日：12/19・20・25〜31、1/2・3・10</span></div><div style='padding:3px 0'>ショー：ライト・アップ・ザ・ナイト 17:30／19:30、ジョイ・オブ・ライツ 18:00／20:00、ホグワーツ・マジカル・ナイト（〜1/17）</div><div style='padding:3px 0'>ゆめ咲線 最終電車：西九条方面 0:02発、大阪まで行ける最終は23:37発、桜島方面 0:20発</div>
 <div style="margin-top:8px"><a href="https://trafficinfo.westjr.co.jp/" target="_blank" rel="noopener">JR西日本 運行情報</a>　｜　<a href="https://www.usj.co.jp/web/ja/jp/park-guide/schedule/park-hour" target="_blank" rel="noopener">USJ公式 営業時間</a></div>
 </div>
